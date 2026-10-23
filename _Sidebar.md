@@ -26,5 +26,4 @@
 - [Building from source](Building-from-Source)
 - [Architecture](Architecture)
 - [Translating](Translating)
-- [Releasing](Releasing)
 - [Editing this wiki](Editing-this-Wiki)
