@@ -1,3 +1,5 @@
+<p align="center"><img src="images/shortcuts.png" width="900" alt="The Shortcuts window with the keys SpaceSharp uses lit on a Nordic keyboard"></p>
+
 About › **Keyboard shortcuts** (or F1 › Shortcuts) draws this list on your own keyboard layout with the keys lit; the layout follows Windows and can be changed there (QWERTY, Nordic, QWERTZ, AZERTY, Spanish, Italian, Dvorak, Colemak). On a Mac, Ctrl reads ⌘.
 
 ## Navigate

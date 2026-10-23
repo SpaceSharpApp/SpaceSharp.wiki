@@ -12,6 +12,7 @@
 - [Saved scans and the start screen](Saved-Scans-and-the-Start-Screen)
 - [Settings reference](Settings-Reference)
 - [Palettes and looks](Palettes-and-Looks)
+- [Custom palettes](Custom-Palettes)
 - [Keyboard shortcuts](Keyboard-Shortcuts)
 - [Command line](Command-Line)
 - [Languages](Languages)

@@ -31,13 +31,29 @@ Links between pages use the file name without `.md`: `[The filter](The-Filter)`.
 - **American English**, plain words, short sentences. Headings in sentence case.
 - **Tables for reference, prose for explanation.** The Settings reference and Keyboard shortcuts pages are tables on purpose; the other pages should read as text.
 - **No dashes as punctuation**; use a comma, a colon or a new sentence.
-- **Screenshots come from the app**: `tools/screenshots.ps1` in the main repository renders them on the pretend PC, so the wiki never shows a different app than the README. Put them in `images/` and keep the file name of the scene (`shot-changes.png`).
+- **Screenshots come from the app**, never from a hand-cropped window. `tools/screenshots_wiki.ps1` in the main repository renders every picture this wiki uses on the pretend PC and writes them straight into `images/` of a wiki clone beside the repository (`..\SpaceSharp.wiki\images`; `-Out` points elsewhere). Pass scene names to redo a few. The scenes themselves are the `WikiScenes` list in `SpaceSharp/MainWindow.Showcase.cs`; a new picture is a new case there, a line in the script's table, and the `<img>` on the page.
 
 ## When a release ships
 
 1. Go through the pages that the release touched; the changelog section lists them by name (Palettes, Scanning, Settings, and so on).
 2. Update the version in `_Footer.md`.
 3. Replace the "New in" list on `Home.md` with the new release's three or four headline items.
-4. Regenerate the screenshots whose screens changed.
+4. Regenerate the screenshots whose screens changed: `.\tools\screenshots_wiki.ps1`, then commit the wiki.
 
-The [Settings reference](Settings-Reference), [Keyboard shortcuts](Keyboard-Shortcuts), [Command line](Command-Line) and [Palettes and looks](Palettes-and-Looks) pages mirror code (`SettingsWindow.axaml.cs`, `ShortcutsWindow.cs`, `CommandLine.cs`, `Palette.cs`). A pull request that changes one of those should change the page too; the PR template asks.
+## The pictures
+
+| File | Scene | Shows |
+|---|---|---|
+| `screenshot.png`, `shot-start.png`, `shot-filter.png`, `shot-insights.png`, `shot-changes.png`, `shot-inspect.png`, `shot-menu.png`, `shot-settings.png`, `shot-about.png`, `shot-update.png`, `shot-light.png` | the README's scenes | the same pictures the README shows |
+| `colorby-top.png`, `colorby-type.png` | `wiki-colorby-top`, `wiki-colorby-type` | the Color by modes |
+| `shading.png` | `wiki-shading` | cushion shading at the Deep preset |
+| `zoomed.png` | `wiki-zoomed` | the map zoomed three folders down |
+| `filter-rail.png`, `filtered.png` | `wiki-rail`, `wiki-filtered` | the rail layout; a filtered map without the drawer |
+| `palette-picker.png`, `palettes.png`, `palette-editor.png` | `wiki-palette-picker`, `wiki-palettes`, `wiki-palette-editor` | the picker open; the sheet of all 24 palettes (drawn by the app, not a window capture); the palette editor |
+| `shortcuts.png` | `wiki-shortcuts` | the Shortcuts window |
+| `changes-everything.png` | `wiki-changes-everything` | Changes with Everything shown, sorted by size now, two folders open |
+| `inspect-selection.png` | `wiki-inspect-selection` | Inspect for several selected files |
+| `sidepanel-changes.png` | `wiki-sidepanel-changes` | the side panel's Changes tab |
+| `settings-*.png` | `wiki-settings-*` | one per Settings page |
+
+The [Settings reference](Settings-Reference), [Keyboard shortcuts](Keyboard-Shortcuts), [Command line](Command-Line), [Palettes and looks](Palettes-and-Looks) and [Custom palettes](Custom-Palettes) pages mirror code (`SettingsWindow.axaml.cs`, `ShortcutsWindow.cs`, `CommandLine.cs`, `Palette.cs`). A pull request that changes one of those should change the page too; the PR template asks.

@@ -30,7 +30,11 @@ The default filter face, a sheet over the right of the map, writes the same filt
 
 Settings › Map › Filter layout swaps the drawer for a **rail** under the path row, one pill per condition, for people who want the whole map visible while they filter.
 
+<p align="center"><img src="images/filter-rail.png" width="900" alt="The rail layout: one pill per condition under the path row"></p>
+
 ## Acting on the matches
+
+<p align="center"><img src="images/filtered.png" width="900" alt="The map with a filter on: matches keep their color, the rest dims"></p>
 
 - The side panel and Insights keep showing the whole scan; the filter only affects the map.
 - **Ctrl+A** (Select matches) selects every matching file. Then **Del** sends them to the Recycle Bin, **Ctrl+I** inspects them together, **Ctrl+C** copies their paths.

@@ -34,4 +34,6 @@ The scan is saved automatically, so next time the start screen offers it with on
 
 ## Updating
 
+<p align="center"><img src="images/shot-update.png" width="900" alt="The update prompt with What's new"></p>
+
 Installed copies check GitHub for a new release a few seconds after they start (Settings › Behavior › Check for updates on startup) and offer **Install and restart**. The portable exe does not update itself; download the new one. The update prompt shows the changelog for every version you skipped.

@@ -2,6 +2,8 @@
 
 ## Moving around the map
 
+<p align="center"><img src="images/zoomed.png" width="900" alt="The map zoomed three folders down, with the crumbs in the path row above it"></p>
+
 | Action | How |
 |---|---|
 | Zoom into a folder | Double-click it |
@@ -23,6 +25,8 @@ On the left; **L** or the panel button hides and shows it, and its edge drags to
 
 - **Drives**: every drive with its label, kind (NVMe, SSD, USB, network), how full it is, and free space. Click one to scan it. The line under the list drags to give the list more or less room.
 - **Largest items**: tabs for **Files**, **Folders** and **Types**, and **Changes** while a scan is compared. Click a row to go to it on the map; hover for its path.
+
+<p align="center"><img src="images/sidepanel-changes.png" width="900" alt="The side panel's Changes tab while a scan is compared"></p>
 
 ## The three views
 

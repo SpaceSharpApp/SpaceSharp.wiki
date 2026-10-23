@@ -2,6 +2,8 @@ Three things decide how SpaceSharp looks: the **theme** (dark or light), the **l
 
 ## Palettes
 
+<p align="center"><img src="images/palettes.png" width="900" alt="Every built-in palette as a strip of its colors, dark on the left, light on the right"></p>
+
 Twenty-four built in, twelve per theme. Each has twelve folder hues, ordered so neighbors sit apart on the color wheel, with file tints and type colors derived from them.
 
 | Dark theme | | Light theme | |
@@ -21,6 +23,8 @@ Twenty-four built in, twelve per theme. Each has twelve folder hues, ordered so 
 
 ### The picker
 
+<p align="center"><img src="images/palette-picker.png" width="900" alt="The palette picker open on the Dark theme tab"></p>
+
 The palette control in the toolbar shows a strip of the current palette's colors and its name. It opens a panel with three tabs, **Dark theme**, **Light theme** and **Custom**, each with its count; under them every palette is a strip of its twelve colors, its name and the line above. The one in use has a check, and the panel opens on the tab that holds it.
 
 Picking a palette made for the other theme **switches to that theme** and uses it there; the tab says so first. If you would rather use light palettes on the dark theme or the other way around, turn on Settings › Treemap › **Use any palette on either theme**, and palettes are used as they are.
@@ -29,25 +33,7 @@ Picking a palette made for the other theme **switches to that theme** and uses i
 
 ## Custom palettes
 
-Settings › Treemap › **Custom palettes › New palette…** opens the editor: one list of colors you type as hex or pick with sliders, the file tint, the type colors, and a sample map beside them. It writes a JSON file to `%LocalAppData%\SpaceSharp\palettes`, where hand-written ones go too; **Reload palettes** picks up changes without a restart. The folder gets an `Example.json` with comments and a README the first time it is created.
-
-```jsonc
-{
-  "name": "Example",
-  "theme": "dark",            // "dark", "light" or "any": which tab lists it
-  "folders": ["#5B8DEF", "#49B86B", "#E8C547", "#E8864A", "#B565D9", "#4CC3C9", "#E86A8A"],
-  "fileTint": 0.45,           // files are the folder colors lightened by this (0 to 0.9) ...
-  // "files": [...],          // ... unless you list file colors yourself
-  "categories": {             // File type mode; any left out come from the folder colors
-    "video": "#E8864A", "images": "#49B86B", "audio": "#B565D9", "archives": "#E8C547",
-    "programs": "#5B8DEF", "documents": "#BAC4E2", "code": "#4CC3C9", "gamedata": "#C9A66B",
-    "installers": "#D9A066", "diskimages": "#C7C09A", "databases": "#5FA8D3", "fonts": "#B9A0E0",
-    "system": "#8FA3B8", "other": "#B8B4AC"
-  }
-}
-```
-
-One to twelve folder colors; fewer are cycled. Comments and trailing commas are allowed. A file that cannot be read is listed with its error under Custom palettes rather than silently skipped.
+Your own palettes live as JSON files in `%LocalAppData%\SpaceSharp\palettes` and show up in the picker's **Custom** tab. The **palette editor** (New palette… in the picker, or Settings › Treemap › Custom palettes) writes them for you, with twelve folder colors, the file tint, the type colors, readability checks and a sample map. [Custom palettes](Custom-Palettes) covers the editor and the file format.
 
 ## Looks
 

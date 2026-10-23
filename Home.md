@@ -16,7 +16,8 @@
 - [Cleaning up](Cleaning-Up): the Recycle Bin rule and what happens when you delete
 - [Saved scans and the start screen](Saved-Scans-and-the-Start-Screen)
 - [Settings reference](Settings-Reference): every setting, one line each
-- [Palettes and looks](Palettes-and-Looks): the 24 palettes, the picker, your own colors
+- [Palettes and looks](Palettes-and-Looks): the 24 palettes, the picker, themes and looks
+- [Custom palettes](Custom-Palettes): the palette editor and the JSON format
 - [Keyboard shortcuts](Keyboard-Shortcuts)
 - [Command line](Command-Line)
 - [Languages](Languages)

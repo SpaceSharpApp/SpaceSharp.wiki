@@ -4,6 +4,8 @@
 
 ## General
 
+<p align="center"><img src="images/settings-general.png" width="900" alt="Settings, General"></p>
+
 | Setting | What it does | Default |
 |---|---|---|
 | App language | The interface language; "Same as Windows" follows the system. Takes effect after a restart. Machine translations are marked as such. | Same as Windows |
@@ -11,6 +13,8 @@
 | Command line | Not a setting: the ways to start SpaceSharp from a shortcut or script ([Command line](Command-Line)). | |
 
 ## Behavior
+
+<p align="center"><img src="images/settings-behavior.png" width="900" alt="Settings, Behavior"></p>
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -21,6 +25,8 @@
 | Confirm before moving to the Recycle Bin | Ask before deleting. | On |
 
 ## Appearance
+
+<p align="center"><img src="images/settings-appearance.png" width="900" alt="Settings, Appearance"></p>
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -57,6 +63,8 @@ A sample map at the top of the page follows every change.
 
 **Text and title bars**
 
+<p align="center"><img src="images/settings-text.png" width="900" alt="Settings, Treemap, Text and title bars"></p>
+
 | Setting | What it does | Default |
 |---|---|---|
 | Label size | Smallest to Larger; title bars shrink and grow to match. | Normal |
@@ -86,6 +94,8 @@ A sample map at the top of the page follows every change.
 
 ## Map
 
+<p align="center"><img src="images/settings-map.png" width="900" alt="Settings, Map"></p>
+
 | Setting | What it does | Default |
 |---|---|---|
 | Size measure | File size, or Size on disk (whole clusters, compressed size for compressed, sparse and cloud files, like Explorer's "Size on disk"). | File size |
@@ -95,6 +105,8 @@ A sample map at the top of the page follows every change.
 | Show side panel | The drives and largest items panel. Shortcut: L. | On |
 
 ## Scanning
+
+<p align="center"><img src="images/settings-scanning.png" width="900" alt="Settings, Scanning"></p>
 
 Changes here take effect on the next scan (F5).
 

@@ -15,6 +15,8 @@ The type and extension, size and size on disk, when it was modified, its rank am
 
 ## For a selection
 
+<p align="center"><img src="images/inspect-selection.png" width="900" alt="Inspect for four selected files"></p>
+
 Select several boxes (Ctrl+click, Shift+click, or Ctrl+A for the filter's matches) and Inspect sums them: total size, how many items in how many folders, the donuts for the combined set, and the largest of them.
 
 The path at the top is clickable crumbs; each zooms the map to that folder. **Esc** closes the window.

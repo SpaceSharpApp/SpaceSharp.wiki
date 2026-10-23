@@ -12,6 +12,8 @@ The map is a treemap: a rectangle for the whole scan, divided into rectangles fo
 
 ## Colors
 
+<p align="center"><img src="images/colorby-top.png" width="900" alt="Color by top folder: one hue per top-level folder"></p>
+
 **Color by**, in the toolbar, decides what the colors mean:
 
 | Mode | Meaning |
@@ -20,11 +22,15 @@ The map is a treemap: a rectangle for the whole scan, divided into rectangles fo
 | Depth | A different color per nesting level, the way SpaceMonger did it. |
 | File type | Files colored by what they are (video, images, archives, game data and so on); a legend appears. Folders stay neutral. |
 
+<p align="center"><img src="images/colorby-type.png" width="900" alt="Color by file type, with the legend"></p>
+
 The actual colors come from the **palette** ([Palettes and looks](Palettes-and-Looks)). Press **K** to cycle the modes.
 
 The filter dims everything that does not match and leaves the layout alone, so you see where the matches are ([The filter](The-Filter)).
 
 ## Shading
+
+<p align="center"><img src="images/shading.png" width="900" alt="Cushion shading at the Deep preset"></p>
 
 By default files are flat. Settings › Treemap › Shading turns on **cushion shading**, light-to-dark across each box the way SpaceMonger drew them, with presets (Soft, Classic, Deep) and sliders for depth, spread, tone, fade inside folders and the light's direction. The sample map at the top of that page follows every change.
 
