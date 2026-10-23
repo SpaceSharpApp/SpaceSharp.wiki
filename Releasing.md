@@ -11,7 +11,7 @@ For the maintainer. [CONTRIBUTING.md](https://github.com/SpaceSharpApp/SpaceShar
 3. The README's version badge, and its "What's new" badge if the minor changed.
 4. `docs/header.png` and `docs/social-preview.png` by hand if the version shows in them.
 5. `.\tools\screenshots.ps1` for every scene whose screen changed, then `python tools\make-mobile-shots.py`; copy the new pictures into the website.
-6. `dotnet test` green. Commit and push; the workflow runs the tests again.
+6. `dotnet test` green, and `.\tools\layout-audit.ps1` clean or its findings known ([Building from source](Building-from-Source#testing-right-to-left-and-clipped-text)). Commit and push; the workflow runs the tests again.
 
 ## Build, sign, upload
 
@@ -28,7 +28,7 @@ The thumbprint is the certificate's SHA-1 in certmgr.msc. The script runs three 
 
 1. Read the draft on GitHub: assets attached, notes right. Replace the notes with a friendlier write-up if you want; the in-app What's new reads the changelog, not the release notes.
 2. **Publish.**
-3. Tag the released commit with the bare version: `git tag 2.5.0 && git push origin 2.5.0`. Installed copies read What's new from `CHANGELOG.md` at that tag.
+3. Tag the released commit with the bare version: `git tag 2.5.1 && git push origin 2.5.1`. Installed copies read What's new from `CHANGELOG.md` at that tag.
 
 ## After
 

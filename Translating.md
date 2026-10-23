@@ -26,7 +26,7 @@ Each translation file has a `Meta_MachineTranslated` entry; `true` is what makes
 3. Set `Meta_MachineTranslated` in the new file to `true` or `false` as the case may be.
 4. `dotnet test`, then a pull request. The app discovers translation files by their culture code, so the language appears in Settings › General on its own, sorted among the reviewed or the machine-made ones.
 
-Right-to-left languages work: the window mirrors itself when the culture is right-to-left.
+Right-to-left languages work: the window mirrors itself when the culture is right-to-left. To check your translation in that state, start the app with `--rtl`, or press Ctrl+Shift+Alt+R in a running one, and Ctrl+Shift+Alt+L to list any text that no longer fits ([Building from source](Building-from-Source#testing-right-to-left-and-clipped-text)). A translation that is much longer than the English will show up there.
 
 ## What not to translate
 

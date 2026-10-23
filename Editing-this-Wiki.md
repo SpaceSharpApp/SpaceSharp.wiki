@@ -55,5 +55,6 @@ Links between pages use the file name without `.md`: `[The filter](The-Filter)`.
 | `inspect-selection.png` | `wiki-inspect-selection` | Inspect for several selected files |
 | `sidepanel-changes.png` | `wiki-sidepanel-changes` | the side panel's Changes tab |
 | `settings-*.png` | `wiki-settings-*` | one per Settings page |
+| `rtl.png` | `wiki-rtl` | the window mirrored for a right-to-left language |
 
 The [Settings reference](Settings-Reference), [Keyboard shortcuts](Keyboard-Shortcuts), [Command line](Command-Line), [Palettes and looks](Palettes-and-Looks) and [Custom palettes](Custom-Palettes) pages mirror code (`SettingsWindow.axaml.cs`, `ShortcutsWindow.cs`, `CommandLine.cs`, `Palette.cs`). A pull request that changes one of those should change the page too; the PR template asks.

@@ -29,7 +29,23 @@ On Windows the file-table scan and the Explorer entry work from a debug build li
 
 ## The pretend PC
 
-`dotnet run --project SpaceSharp -- --mock` starts on a sample drive with generic names, sizes and dates, a comparison from yesterday (grew, shrank, new and gone items), and five pretend drives in the list, so every screen has something to show without scanning anything. In a running app, **Ctrl+Shift+Alt+M** loads it and **Ctrl+Shift+Alt+U** opens the update prompt with nothing behind it. None of the three is listed in the app.
+`dotnet run --project SpaceSharp -- --mock` starts on a sample drive with generic names, sizes and dates, a comparison from yesterday (grew, shrank, new and gone items), and five pretend drives in the list, so every screen has something to show without scanning anything. In a running app, **Ctrl+Shift+Alt+M** loads it and **Ctrl+Shift+Alt+U** opens the update prompt with nothing behind it.
+
+## Testing right-to-left and clipped text
+
+`--rtl` starts the app with every window mirrored the way Arabic has it, whatever language is set; **Ctrl+Shift+Alt+R** does the same in a running app and back. Open each screen and dialog in that state: the side panel should sit on the right, text should align right, and nothing should be cut.
+
+**Ctrl+Shift+Alt+L** runs a layout audit: it walks every open window for labels that are wider than the room they were given and have no trimming or wrapping to save them, then says how many it found in the status bar and writes the list, with each label's text and the named controls above it, to `%LocalAppData%\SpaceSharp\logs\layout-audit.txt`. The mirror toggle runs the audit on its own. A clean run says "no clipped text". None of these hotkeys is listed in the app.
+
+**The whole sweep, unattended:**
+
+```powershell
+.\tools\layout-audit.ps1                   # every language the app ships
+.\tools\layout-audit.ps1 -Languages de,pl  # just those
+.\tools\layout-audit.ps1 -Resume            # only the languages without a report yet
+```
+
+For each language (English plus one per `Strings.*.resx`, eighteen in all) the app starts with `--audit <report> --lang <code>`, poses every screen and dialog on the pretend PC (the start screen, the map in several states, Insights, Changes, the filter drawer and rail, Inspect, each Settings page, Shortcuts, About, the update prompt, the palette editor, the light theme), left-to-right and mirrored, at 1600×900 and at the minimum 1040×620, audits each state and exits. The report (`audit\layout-audit-<code>.txt`, ignored by git) opens with the distinct findings sorted by how many states they appear in, then every state in full. The script's exit code is the total, so a zero means clean. Run it before a release and after any change to a window's layout or to the strings; a translation that runs long shows up as findings in that language only. A full run takes a couple of minutes per language and needs the desktop to itself only in the sense that the windows must stay on screen; `-Resume` picks up where an interrupted run stopped by skipping every language that already has a report. To redo one language, delete its report or name it with `-Languages`.
 
 ## Screenshots
 
