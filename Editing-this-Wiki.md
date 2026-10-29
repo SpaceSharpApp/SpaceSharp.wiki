@@ -44,7 +44,7 @@ Links between pages use the file name without `.md`: `[The filter](The-Filter)`.
 
 | File | Scene | Shows |
 |---|---|---|
-| `screenshot.png`, `shot-start.png`, `shot-filter.png`, `shot-insights.png`, `shot-changes.png`, `shot-inspect.png`, `shot-menu.png`, `shot-settings.png`, `shot-about.png`, `shot-update.png`, `shot-light.png` | the README's scenes | the same pictures the README shows |
+| `screenshot.png`, `shot-start.png`, `shot-filter.png`, `shot-insights.png`, `shot-changes.png`, `shot-inspect.png`, `shot-menu.png`, `shot-settings.png`, `shot-about.png`, `shot-update.png`, `shot-light.png`, `shot-duplicates.png` | the README's scenes | the same pictures the README shows |
 | `colorby-top.png`, `colorby-type.png` | `wiki-colorby-top`, `wiki-colorby-type` | the Color by modes |
 | `shading.png` | `wiki-shading` | cushion shading at the Deep preset |
 | `zoomed.png` | `wiki-zoomed` | the map zoomed three folders down |
@@ -53,7 +53,8 @@ Links between pages use the file name without `.md`: `[The filter](The-Filter)`.
 | `shortcuts.png` | `wiki-shortcuts` | the Shortcuts window |
 | `changes-everything.png` | `wiki-changes-everything` | Changes with Everything shown, sorted by size now, two folders open |
 | `inspect-selection.png` | `wiki-inspect-selection` | Inspect for several selected files |
-| `sidepanel-changes.png` | `wiki-sidepanel-changes` | the side panel's Changes tab |
+| `achievements.png`, `achievement-toast.png` | `wiki-achievements`, `wiki-achievement-toast` | the Achievements window; a toast over the map |
+| `empty-folders.png`, `duplicates.png` | `wiki-empty-folders`, `wiki-duplicates` | the two windows behind the Small and empty and Duplicates rows |
 | `settings-*.png` | `wiki-settings-*` | one per Settings page |
 | `rtl.png` | `wiki-rtl` | the window mirrored for a right-to-left language |
 

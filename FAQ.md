@@ -12,15 +12,23 @@ The file table scan needs three things: an NTFS drive, a whole drive (not a fold
 
 ## Why is the total different from Explorer?
 
-The map counts file contents. Explorer's used space also includes the file system's own structures, shadow copies, and space reserved by Windows. Hard-linked data such as WinSxS is counted once here when Count hard links once is on (and always by the file-table scan), which Explorer's folder sizes do not do. Settings › Map › Size measure switches between file size and size on disk; the second matches Explorer's "Size on disk" column.
+The map counts file contents. Explorer's used space also includes the file system's own structures, shadow copies, and space reserved by Windows. Hard-linked data such as WinSxS is counted once here (Count hard links once is on by default, and the file-table scan always does it), which Explorer's folder sizes do not do; the Hard links row in Insights says how much that is. Settings › Map › Size measure switches between file size and size on disk; the second matches Explorer's "Size on disk" column.
 
 ## What does Safe to clear actually do?
 
-It looks at names only: Windows.old, the Recycle Bin, Temp folders, package caches, browser and shader caches, Windows Update downloads, and Downloads not touched in a year. Show selects them on the map; Recycle sends them to the Recycle Bin after the usual confirmation; Empty empties the bin through Windows; Review selects old downloads so you decide. [Insights](Insights#the-cards) lists every pattern.
+It looks at names only: Windows.old, the Recycle Bin, Temp folders, package caches, browser and shader caches, Windows Update downloads, and Downloads not touched in a year. Show selects them on the map; Recycle sends them to the Recycle Bin after the usual confirmation; Empty empties the bin through Windows; Review selects old downloads so you decide. [Insights](Insights#the-rows) lists every pattern.
 
 ## What happens when I delete from the map?
 
-Files go to the Recycle Bin, never straight to deletion, and the map updates to show the space as free. A file that changed since the scan is left alone and listed, so you can scan again first. Protected system folders are refused by Windows. [Cleaning up](Cleaning-Up) has the details.
+Files go to the Recycle Bin and the map updates to show the space as free. A file that changed since the scan is left alone and listed, so you can scan again first. Protected system folders are refused by Windows. The one exception is Delete permanently on the right-click menu, for the folders Explorer cannot open; it says plainly that it skips the bin. [Cleaning up](Cleaning-Up) has the details.
+
+## Can it find duplicate files?
+
+Yes. The Duplicates row in Insights opens a finder that groups files by size, compares the first 16 KB, and only then hashes whole files, so it reads little and is quick on most drives. The sets come back biggest waste first; Keep the first of each or Keep the newest of each ticks the rest, and the delete goes to the Recycle Bin. Hard links are the same file and are not counted. [Duplicates and empty folders](Duplicates-and-Empty-Folders).
+
+## Explorer crashes on a folder and cannot delete it. Can SpaceSharp?
+
+Yes. A folder nested inside itself hundreds of levels deep, the kind a bad extraction or a junction leaves behind, has a path too long for Explorer. Right-click it on the map and choose Delete permanently; it uses long-path names, walks the tree without recursion and removes it bottom up, after a warning that it cannot be undone. The Deep and long row in Insights points such folders out and offers to delete the repeats. [Cleaning up](Cleaning-Up#deleting-what-explorer-cannot).
 
 ## Where do the saved scans go, and can I turn that off?
 

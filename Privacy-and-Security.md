@@ -1,8 +1,8 @@
-The short version: SpaceSharp reads metadata about your files, writes a few files under your own profile, deletes only to the Recycle Bin, and talks to the network only to check for updates. [SECURITY.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/SECURITY.md) in the repository is the authoritative statement and says how to report a vulnerability privately.
+The short version: SpaceSharp reads metadata about your files, writes a few files under your own profile, deletes to the Recycle Bin unless you choose Delete permanently, and talks to the network only to check for updates. [SECURITY.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/SECURITY.md) in the repository is the authoritative statement and says how to report a vulnerability privately.
 
 ## Reading
 
-File and folder metadata (names, sizes, dates, attributes) on the drives and folders you choose to scan. Never file contents. The fast scan reads the NTFS master file table, which is the same metadata in one place.
+File and folder metadata (names, sizes, dates, attributes) on the drives and folders you choose to scan. The fast scan reads the NTFS master file table, which is the same metadata in one place. File contents are read in one case only: the duplicate finder, when you run it, reads the files that share a size with another to compare them, and keeps only a hash while it works.
 
 ## Administrator rights
 
@@ -17,12 +17,13 @@ Only under your own profile:
 | `%AppData%\SpaceSharp\settings.json` | Settings |
 | `%LocalAppData%\SpaceSharp\scans` | The last scan of each drive or folder and the one before it, as gzip-compressed `.sscan` files: full paths, sizes, dates and attributes, never contents |
 | `%LocalAppData%\SpaceSharp\palettes` | Custom palettes |
+| `%LocalAppData%\SpaceSharp\achievements.json` | Which achievements you have and when, and the counters a few of them need |
 | `%LocalAppData%\SpaceSharp\logs` | Crash logs (the last twenty), written only on an unexpected error: the exception, stack traces, the version, the Windows version and the install kind |
 | `HKEY_CURRENT_USER\Software\Classes` | The Explorer right-click entry, only if you turn it on, removed when you turn it off |
 
 ## Deleting
 
-Only what you select and confirm, and only to the Recycle Bin. Files in protected locations are refused by Windows. SpaceSharp never deletes anything on its own; Safe to clear suggests, you decide.
+Only what you select and confirm, and to the Recycle Bin, with one exception: Delete permanently on the right-click menu, for the folders Explorer cannot open, deletes for good after a dialog that says so. Files in protected locations are refused by Windows. SpaceSharp never deletes anything on its own; Safe to clear, the duplicate finder and the empty folder list suggest, you decide. The duplicate finder is the one feature that reads file contents, and only of the files you ask it to compare; it keeps nothing of them.
 
 ## Network
 

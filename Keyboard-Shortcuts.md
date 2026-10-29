@@ -37,6 +37,7 @@ About › **Keyboard shortcuts** (or F1 › Shortcuts) draws this list on your o
 | L | Drives and largest items panel |
 | Ctrl+S | Save the scan to a file |
 | Ctrl+O | Open a saved scan |
+| T | Achievements |
 | Ctrl+, | Settings |
 | F1 | About, with the shortcuts window and the crash logs |
 

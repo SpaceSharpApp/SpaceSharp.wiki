@@ -6,6 +6,7 @@
 - [Navigating](Navigating)
 - [The filter](The-Filter)
 - [Insights](Insights)
+- [Duplicates and empty folders](Duplicates-and-Empty-Folders)
 - [Changes](Changes)
 - [Inspect](Inspect)
 - [Cleaning up](Cleaning-Up)
@@ -16,6 +17,7 @@
 - [Keyboard shortcuts](Keyboard-Shortcuts)
 - [Command line](Command-Line)
 - [Languages](Languages)
+- [Achievements](Achievements)
 
 **Questions and problems**
 - [FAQ](FAQ)

@@ -46,4 +46,4 @@ A file-table scan has no tree until the whole table is read, so it arrives in on
 
 ## Sizes
 
-Settings › Map › Size measure picks between **File size** (the bytes in the file) and **Size on disk** (whole clusters, compressed size for compressed, sparse and cloud files, the way Explorer's "Size on disk" counts). Hard-linked data, such as Windows' WinSxS, is counted once when Settings › Scanning › Count hard links once is on, which is why totals can differ from Explorer ([FAQ](FAQ#why-is-the-total-different-from-explorer)).
+Settings › Map › Size measure picks between **File size** (the bytes in the file) and **Size on disk** (whole clusters, compressed size for compressed, sparse and cloud files, the way Explorer's "Size on disk" counts). Hard-linked data, such as Windows' WinSxS, is counted once (Settings › Scanning › Count hard links once, on by default), which is why totals can differ from Explorer ([FAQ](FAQ#why-is-the-total-different-from-explorer)).

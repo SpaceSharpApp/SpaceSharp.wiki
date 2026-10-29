@@ -5,9 +5,11 @@ Two projects and a line between them. `SpaceSharp.Core` targets plain `net10.0` 
 ```
 scan ─────▶ FsNode tree ─────▶ Squarify + Grouping ─────▶ TreemapControl (render, zoom, input)
   │              │                                                │
-  │              ├──▶ FileFilter (dims the map)                   ├──▶ MainWindow partials: FilterPanel, Insights, Changes, Scans, Tooltip, StatusBar, PalettePicker
-  │              ├──▶ DriveInsights (the Insights cards)
-  │              ├──▶ ScanCompare (baselines + gone items)        
+  │              ├──▶ FileFilter (dims the map)                   ├──▶ MainWindow partials: FilterPanel, Insights, InsightRows, Changes, Scans, Achievements, Tooltip, StatusBar, PalettePicker, Showcase
+  │              ├──▶ DriveInsights + ExtraInsights (the Insights rows)
+  │              ├──▶ DuplicateFinder, EmptyFolders, PathLoops (the tools behind three rows)
+  │              ├──▶ ScanCompare (baselines + gone items)
+  │              ├──▶ Achievements (the store and the judging)
   │              └──▶ ScanFile (.sscan save and load)
   └── FolderWalker (every platform) / MftScanner + ElevatedScan (Windows, NTFS)
 ```
@@ -22,7 +24,11 @@ scan ─────▶ FsNode tree ─────▶ Squarify + Grouping ─�
 
 **Filter** (`Core/Services/FileFilter.cs`, `MainWindow.FilterPanel.cs`). Text is parsed into a `FilterSpec`; the tree is evaluated once per change and a folder stays lit when anything inside it matches. The drawer and the rail both write the same text.
 
-**Insights** (`Core/Services/DriveInsights.cs`, `MainWindow.Insights.cs`). Pure, tested functions: bytes by type, by month, the cleanup suggestions (name patterns in `CachePatterns`), change totals, the free-space projection. The window only arranges cards.
+**Insights** (`Core/Services/DriveInsights.cs`, `ExtraInsights.cs`, `MainWindow.Insights.cs`, `MainWindow.InsightRows.cs`). Pure, tested functions: bytes by type, by month, the cleanup suggestions (name patterns in `CachePatterns`), change totals, the free-space projection, and in `ExtraInsights` one extra pass over the tree for the games, media, developer, Downloads, hard links, small and empty, and deep and long rows. The window arranges the four tiles and the rows (`Row(...)` in `InsightRows`), remembers the open one in settings, and leaves rows with nothing to show out.
+
+**Duplicates, empty folders and loops** (`Core/Services/DuplicateFinder.cs`, `EmptyFolders.cs`, `Core/Util/PathLoops.cs`, `DuplicatesWindow.cs`, `EmptyFoldersWindow.cs`). `DuplicateFinder.Find` groups by size, hashes the first 16 KB, then whole files, on a few threads with throttled progress; `EmptyFolders.Find` lists the topmost folders with no files below them; `PathLoops.Find` spots a path that repeats inside itself and `Compact` shortens long paths from the middle. The two windows are virtualizing lists (`PickList`) whose ticks live in row models, and both hand their deletions to `MainWindow.RemovedFromDiskAsync` so every view follows. `DeepDelete` (app, Windows) removes a tree with long-path names, without recursion, bottom up.
+
+**Achievements** (`Core/Services/Achievements.cs`, `MainWindow.Achievements.cs`, `AchievementsWindow.cs`). An enum, a small JSON store with an `Unlocked` event, and judging functions fed with `ScanFacts` after a scan and with the comparison after a compare; the window shows the toast queue and the list. The mock PC uses an in-memory store.
 
 **Changes** (`Core/Services/ScanCompare.cs`, `MainWindow.Changes.cs`). `ScanCompare.Apply` walks two trees matching names within each folder, writes baseline sizes onto the current nodes and returns a `ScanComparison` holding what is gone per folder. The view is a virtualized table over that.
 
@@ -37,11 +43,13 @@ scan ─────▶ FsNode tree ─────▶ Squarify + Grouping ─�
 | To add | Touch |
 |---|---|
 | A setting | A property with a default in `AppSettings` (and `ResetToDefaults`), a row in `SettingsWindow.Build()`, its effect in `MainWindow.ApplySettings()` or `ApplyLook()`, the [Settings reference](Settings-Reference) |
-| A shortcut | `MainWindow.OnKeyDown`, the list in `ShortcutsWindow.cs`, the README table, the [Keyboard shortcuts](Keyboard-Shortcuts) page |
+| A shortcut | `MainWindow.OnKeyDown`, the `Uses` list and the legend in `ShortcutsWindow.cs`, the README table, the [Keyboard shortcuts](Keyboard-Shortcuts) page |
 | UI text | A key in `Strings.resx` and the same key in all seventeen translation files |
 | A built-in palette | `BuildSchemes()` in `Util/Palette.cs` with twelve folder colors and a `PaletteAbout_` string |
-| A file type | `FileCategories` in `Core/Util/FileCategory.cs`; the filter's words in `FileFilter.TypeWords` |
+| A file type | One line under its `[Category]` in `Core/Resources/FileTypes.txt` (987 extensions; a test rejects duplicates); the filter's words in `FileFilter.TypeWords` |
 | A cleanup pattern | `CachePatterns` in `DriveInsights.cs` and a `Cleanup_` string pair |
+| An Insights row | A `Build…Row` method in `MainWindow.InsightRows.cs` called from `BuildRows`, its facts computed in `ExtraInsights` with a test, and `Insights_Row…` strings |
+| An achievement | A value in the `Achievement` enum, `Ach_<Id>_Name` and `_Hint` strings (a test checks every value has them), and a judging line in `Achievements` |
 | An icon | A line in `tools/make-icons.py`'s table (Lucide), which regenerates `Themes/Icons.axaml` |
 | A translation | One more `Strings.<culture>.resx` with a `Meta_MachineTranslated` entry; it appears in the language list on its own ([Translating](Translating)) |
 

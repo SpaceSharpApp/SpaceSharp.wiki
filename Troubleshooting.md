@@ -6,7 +6,11 @@ The file-table scan needs an NTFS drive, a whole-drive scan and a yes to the adm
 
 ## A folder shows as "access denied" or is missing
 
-The folder walk cannot read folders Windows protects (`System Volume Information`, other users' profiles, some `ProgramData` folders). A bar above the map lists them after the scan, with a button to restart as administrator, after which the walk can read them. The file-table scan sees everything regardless.
+The folder walk cannot read folders Windows protects (`System Volume Information`, other users' profiles, some `ProgramData` folders). A bar above the map lists them after the scan, with a button to restart as administrator, after which the walk can read them. The file-table scan sees everything regardless. Since 2.6 such a folder is marked unreadable rather than shown as empty, so the empty folder list never offers it.
+
+## Explorer crashes on a folder, and nothing can delete it
+
+A folder nested inside itself a few hundred levels deep, usually left by a bad extraction or a junction. Scan the drive, find it on the map or in the Deep and long row of Insights, and use right-click › **Delete permanently** or the row's **Delete the repeats**. Both reach it with long-path names and remove it bottom up. The confirmation says it cannot be undone; that is the point of it. [Cleaning up](Cleaning-Up#deleting-what-explorer-cannot).
 
 ## The map is blank, or a folder is empty
 

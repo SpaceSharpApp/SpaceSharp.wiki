@@ -20,7 +20,7 @@
 |---|---|---|
 | Check for updates on startup | Looks for a new release on GitHub a few seconds after start and offers to install it. Installed copies only; the portable exe does not update itself. | On |
 | Draw the map as the scan goes | During a folder walk the map fills in as folders are placed, and what is drawn becomes the finished map. Off keeps the last map until the new one is ready. File-table scans arrive whole either way. | On |
-| Keep saved scans for | Automatic saves older than this are deleted at startup: 7 days, 30 days, 3 months, 6 months, 1 year or forever. **Delete all saved scans** sits under it. | 3 months |
+| Keep saved scans for | Automatic saves older than this are deleted at startup: 7 days, 30 days, 3 months, 6 months, 1 year or forever. **Delete all saved scans** sits under it, asks with a table of what goes, and closes a comparison whose scan went with them. | 3 months |
 | Animate zoom | Fly into folders instead of jumping. | On |
 | Confirm before moving to the Recycle Bin | Ask before deleting. | On |
 
@@ -114,6 +114,6 @@ Changes here take effect on the next scan (F5).
 |---|---|---|
 | Leave out | Names to skip, with everything inside them. Matched against file and folder names, not paths; `*` and `?` are wildcards. Suggestions are offered. | Empty |
 | Include hidden and system files | Off leaves out files and folders with the Hidden or System attribute, such as pagefile.sys. | On |
-| Count hard links once | Reads every file's link count so data with several names (WinSxS) is counted once. Slower on large drives; the file-table scan always does it. | Off |
+| Count hard links once | Reads every file's link count so data with several names (WinSxS) is counted once, the way the file-table scan always does, so two scans of the same drive agree. Slower on large drives. | On |
 
 A scan's method and these three settings together decide whether two scans can be compared ([Changes](Changes#how-comparisons-happen)).

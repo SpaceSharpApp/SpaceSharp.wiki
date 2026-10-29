@@ -23,10 +23,8 @@ Under the toolbar: the path to the folder you are looking at, each part a button
 
 On the left; **L** or the panel button hides and shows it, and its edge drags to set its width.
 
-- **Drives**: every drive with its label, kind (NVMe, SSD, USB, network), how full it is, and free space. Click one to scan it. The line under the list drags to give the list more or less room.
-- **Largest items**: tabs for **Files**, **Folders** and **Types**, and **Changes** while a scan is compared. Click a row to go to it on the map; hover for its path.
-
-<p align="center"><img src="images/sidepanel-changes.png" width="900" alt="The side panel's Changes tab while a scan is compared"></p>
+- **Drives**: every drive as a tile tinted by its kind (amber NVMe, green SSD, grey spinning disk, blue removable, purple network, orange optical) with the letter on it, then its label, the kind with the icon Windows uses for it, how full it is, and free space. Click one to scan it. The line under the list drags to give the list more or less room.
+- **Largest items**: a **Files / Folders / Types** switch, then the top of each. Click a row to go to it on the map; hover for its path. The **Share** column shows each item's share of the scan.
 
 ## The three views
 
@@ -43,7 +41,7 @@ On any box:
 - **Select everything in this folder**, **Rescan this folder** (F5 rescans the whole scan), **Close the scan** (Ctrl+W).
 - **Scan file**: Save scan as… (Ctrl+S), Open saved scan… (Ctrl+O), Compare with a saved scan…, Stop comparing.
 - **Export to CSV**: Largest files, This folder, or Filter matches.
-- **Move to Recycle Bin** (Del) ([Cleaning up](Cleaning-Up)).
+- **Move to Recycle Bin** (Del), and **Delete permanently** for the folders Explorer cannot open ([Cleaning up](Cleaning-Up)).
 
 ## The status bar
 

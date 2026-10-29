@@ -18,7 +18,7 @@ All of them are on the [latest release](https://github.com/SpaceSharpApp/SpaceSh
 
 ## The first scan
 
-The start screen lists your drives on the left with how full each is. Click one.
+The start screen lists your drives on the left with how full each is, and the first time it says where your scan will go and what a scan is. Click a drive.
 
 For an NTFS drive, SpaceSharp asks for **administrator permission** through the normal Windows prompt. That is for the fast scan: reading the drive's file table means opening the drive itself rather than its folders, and Windows only lets administrators do that. A separate helper process reads the table, hands the result back, and exits; the window you use never runs elevated. A million files take a few seconds this way.
 

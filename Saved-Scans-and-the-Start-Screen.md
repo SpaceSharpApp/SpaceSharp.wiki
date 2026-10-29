@@ -2,7 +2,7 @@
 
 ## The start screen
 
-What you see when no scan is open. On the left, your drives; in the middle:
+What you see when no scan is open. On the left, your drives; in the middle, before the first scan, a dashed slot where that scan will go, two sentences on what a scan is, and the three ways to start: scan the system drive now, scan a folder, open a saved scan. On Windows without administrator rights a card under it explains the file-table scan and offers the restart. Once you have scans:
 
 - **Your last scan**, in a panel of its own: a ring showing how full the drive is *now*, "Last scan · 13 hours ago", the drive letter and label, what was scanned, and two buttons: **Open the map** (instant, from the saved file) and **Scan again and compare**.
 - A line under it when the drive has moved on: "The drive has filled 14 GB since this scan. Scan again to see where it went." in the warning color, or the quieter "The drive has 14 GB more free space than at this scan". It appears when the free space differs from the scan's by at least 1% of the drive and 500 MB.
@@ -23,7 +23,7 @@ Every finished scan is saved to `%LocalAppData%\SpaceSharp\scans`:
 
 The next scan of the same place is compared with the saved one ([Changes](Changes)), then replaces it, and the old file becomes `.prev`. Opening a saved scan from the start screen is instant because the whole tree is in the file.
 
-Settings › Behavior › **Keep saved scans for** (7 days to forever) prunes automatic saves older than that when the app starts; **Delete all saved scans** is under the same setting. Files you saved yourself are never touched by either.
+Settings › Behavior › **Keep saved scans for** (7 days to forever) prunes automatic saves older than that when the app starts. **Delete all saved scans**, under the same setting, first shows a table of what goes (each drive or folder with its label, when its saves were scanned, how many there are and what they take on disk) and afterward says how many went and how much was freed. The open map stays; if it was compared with one of the deleted scans, the comparison closes. Files you saved yourself are never touched by either.
 
 ## Saving and opening by hand
 
