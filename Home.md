@@ -1,46 +1,11 @@
 <p align="center"><img src="images/screenshot.png" width="820" alt="SpaceSharp showing a drive as a treemap"></p>
 
-**SpaceSharp** is a free, open source disk space analyzer. It scans a drive or a folder and draws it as a zoomable treemap: folders are frames, files are boxes sized by the space they take. This wiki is the long version of the [README](https://github.com/SpaceSharpApp/SpaceSharp#readme): every screen, every setting, every shortcut, and the answers to the questions that come up.
+# The SpaceSharp docs live at [docs.spacesharp.app](https://docs.spacesharp.app/)
 
-**[Download the latest release](https://github.com/SpaceSharpApp/SpaceSharp/releases/latest)** · [Website](https://spacesharp.app/) · [Changelog](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/SpaceSharpApp/SpaceSharp/issues/new/choose)
+Every screen, every setting, every shortcut, and the answers to the questions that come up, with search and a page for each part of the app.
 
-## Using SpaceSharp
+**[Open docs.spacesharp.app →](https://docs.spacesharp.app/)**
 
-- [Getting started](Getting-Started): install, the first scan, the administrator prompt
-- [Reading the map](Reading-the-Map): what the frames, boxes, colors and shading mean
-- [Navigating](Navigating): zoom, pan, the path row, the side panel
-- [The filter](The-Filter): plain words, the drawer, quick filters, Select matches
-- [Insights](Insights): the numbers behind the map, row by row, and Safe to clear
-- [Duplicates and empty folders](Duplicates-and-Empty-Folders): files kept twice, folders with nothing in them
-- [Changes](Changes): what grew, shrank, appeared and disappeared since the last scan
-- [Inspect](Inspect): one item in depth
-- [Cleaning up](Cleaning-Up): the Recycle Bin rule, and deleting what Explorer cannot
-- [Saved scans and the start screen](Saved-Scans-and-the-Start-Screen)
-- [Settings reference](Settings-Reference): every setting, one line each
-- [Palettes and looks](Palettes-and-Looks): the 24 palettes, the picker, themes and looks
-- [Custom palettes](Custom-Palettes): the palette editor and the JSON format
-- [Keyboard shortcuts](Keyboard-Shortcuts)
-- [Command line](Command-Line)
-- [Languages](Languages)
-- [Achievements](Achievements)
+Its pages live in the main repository under [`docs-src/`](https://github.com/SpaceSharpApp/SpaceSharp/tree/main/docs-src); corrections are welcome there as a pull request, or with the Edit on GitHub link on any page of the site.
 
-## Questions and problems
-
-- [FAQ](FAQ)
-- [Troubleshooting](Troubleshooting)
-- [Privacy and security](Privacy-and-Security)
-
-## For contributors
-
-- [Building from source](Building-from-Source)
-- [Architecture](Architecture)
-- [Translating](Translating)
-- [Editing this wiki](Editing-this-Wiki)
-
-## New in 2.6
-
-- **Insights rebuilt** as one column of rows that open one at a time, with eight new rows: games, media, developer leftovers, Downloads, hard links, small and empty, deep and long, duplicates ([Insights](Insights)).
-- A **duplicate finder** and an **empty folder** list, both deleting to the Recycle Bin ([Duplicates and empty folders](Duplicates-and-Empty-Folders)).
-- **Delete permanently** for the folders Explorer crashes on ([Cleaning up](Cleaning-Up#deleting-what-explorer-cannot)).
-- **Achievements**, twenty-one of them ([Achievements](Achievements)).
-- A compare that no longer invents change between two scans a minute apart, a start screen that says what to do first, drive tiles tinted by kind, hard links counted once by default, 987 file types. The [changelog](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CHANGELOG.md) has all of it.
+[Download the latest release](https://github.com/SpaceSharpApp/SpaceSharp/releases/latest) · [Website](https://spacesharp.app/) · [Changelog](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/SpaceSharpApp/SpaceSharp/issues/new/choose)
